@@ -398,3 +398,66 @@ main > :not(.global-background):not(.event-countdown) { position:relative; z-ind
   .page-intro-main { display:block; } .page-event-stamp { width:145px; margin:22px 0 0; }
   .page-intro-rule { flex-direction:column; }
 }
+
+
+/* Countdown readout sits inside the central opening of the animated background rotor. */
+.event-countdown {
+  position: fixed !important;
+  top: 49% !important;
+  left: 50% !important;
+  right: auto !important;
+  z-index: 0 !important;
+  width: min(430px, 72vw) !important;
+  padding: 0 !important;
+  transform: translate(-50%, -50%) !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--silver-highlight);
+  text-align: center;
+  background: transparent !important;
+  border: 0 !important;
+  clip-path: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  pointer-events: none;
+}
+.event-countdown::before,
+.event-countdown::after { display: none !important; }
+.countdown-heading {
+  justify-content: center;
+  color: rgba(216,210,197,.78);
+  font-size: clamp(7px, .7vw, 9px);
+  letter-spacing: 2px;
+}
+.countdown-units {
+  justify-content: center;
+  gap: clamp(5px, 1.1vw, 14px);
+  margin: 13px 0 9px;
+}
+.countdown-units div { min-width: clamp(42px, 5.2vw, 66px); }
+.countdown-units strong {
+  font-size: clamp(19px, 2.5vw, 31px);
+  letter-spacing: -1.5px;
+  text-shadow: 0 0 18px rgba(225,29,56,.34);
+}
+.countdown-units span {
+  font-size: clamp(6px, .62vw, 8px);
+  letter-spacing: 1.5px;
+}
+.countdown-units i { font-size: clamp(12px, 1.5vw, 18px); }
+.countdown-footer {
+  padding-top: 8px;
+  border-top: 1px solid rgba(216,210,197,.18);
+  font-size: clamp(6px, .62vw, 8px);
+  letter-spacing: 1.5px;
+}
+.countdown-live { font-size: clamp(14px, 1.7vw, 20px); }
+@media (max-width: 650px) {
+  .event-countdown { top: 47% !important; width: 78vw !important; }
+  .countdown-units { gap: 5px; margin: 9px 0 7px; }
+  .countdown-units div { min-width: 38px; }
+  .countdown-units strong { font-size: clamp(16px, 4.3vw, 21px); }
+  .countdown-units i { font-size: 11px; }
+  .countdown-footer { font-size: 6px; }
+}
