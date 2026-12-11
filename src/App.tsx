@@ -114,11 +114,22 @@ function App() {
       <section className="section venue-section" id="venue">
         <div className="section-heading">
           <div><span className="section-index">04 / VENUE</span><h2>FIND YOUR<br /><em>WAY IN.</em></h2></div>
-          <p className="section-intro">We’ll make sure you know exactly where to go before event day.</p>
+          <p className="section-intro">HACKUTSAV '27 will be hosted at Sri Chandrasekharendra Saraswathi Viswa Mahavidyalaya in Enathur, Tamil Nadu.</p>
         </div>
         <div className="venue-panel">
-          <div className="venue-graphic"><div className="venue-grid" /><div className="pin">⌖</div><span>LOCATION DATA / AWAITING INPUT</span></div>
-          <div className="venue-copy"><span className="card-label">EVENT LOCATION</span><h3>VENUE<br /><em>TO BE ANNOUNCED.</em></h3><p>The campus, building, room number, full address, and directions will be added once confirmed by the organizers.</p><span className="pending-pill">LOCATION PENDING</span></div>
+          <div className="venue-graphic">
+            <div className="venue-grid" />
+            <div className="pin">⌖</div>
+            <span>CAMPUS COORDINATES / 12.86083°N, 79.73361°E</span>
+          </div>
+          <div className="venue-copy">
+            <span className="card-label">CONFIRMED CAMPUS LOCATION</span>
+            <h3>SRI CHANDRASEKHARENDRA<br /><em>SARASWATHI VISWA MAHAVIDYALAYA.</em></h3>
+            <p><strong>Address:</strong> Sri Jayendra Saraswathi Street, Enathur, Tamil Nadu 631561, India.</p>
+            <p><strong>Coordinates:</strong> 12.86083° N, 79.73361° E (approximate campus location).</p>
+            <p>The campus location is provided. The exact building, room number, and on-campus directions will be added when confirmed by the organizers.</p>
+            <a className="pending-pill" href="https://www.google.com/maps?q=12.86083,79.73361" target="_blank" rel="noreferrer">OPEN CAMPUS MAP ↗</a>
+          </div>
         </div>
       </section>
 
