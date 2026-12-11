@@ -191,6 +191,115 @@ export function GlobalBackground() {
       }
     }
 
+    const drawCountdownWheel = (time: number) => {
+      // A low-contrast, full-screen HUD rotor inspired by the portal reference.
+      // It stays behind page content while the live countdown remains readable in its widget.
+      const cx = width * 0.5
+      const cy = height * 0.49
+      const radius = Math.min(Math.max(width, height) * 0.31, 360)
+      const tilt = 0.78
+      const spin = time * 0.16
+
+      ctx.save()
+      ctx.translate(cx, cy)
+      ctx.scale(1, tilt)
+
+      const glow = ctx.createRadialGradient(0, 0, radius * 0.28, 0, 0, radius * 1.2)
+      glow.addColorStop(0, 'rgba(181,18,42,0.035)')
+      glow.addColorStop(0.55, 'rgba(107,8,23,0.025)')
+      glow.addColorStop(1, 'rgba(5,5,6,0)')
+      ctx.fillStyle = glow
+      ctx.beginPath()
+      ctx.arc(0, 0, radius * 1.2, 0, Math.PI * 2)
+      ctx.fill()
+
+      // Seven offset rings create the layered, machined depth of the countdown rotor.
+      for (let ring = 0; ring < 7; ring += 1) {
+        const r = radius * (0.48 + ring * 0.083)
+        const direction = ring % 2 === 0 ? 1 : -1
+        const rotation = spin * direction * (0.72 + ring * 0.12) + ring * 0.61
+        ctx.save()
+        ctx.rotate(rotation)
+        ctx.beginPath()
+        ctx.ellipse(0, 0, r, r * 0.985, 0, 0, Math.PI * 2)
+        ctx.strokeStyle = ring % 3 === 0
+          ? 'rgba(216,210,197,0.105)'
+          : 'rgba(225,29,56,0.15)'
+        ctx.lineWidth = ring === 6 ? 1.15 : 0.8
+        ctx.shadowColor = 'rgba(225,29,56,0.22)'
+        ctx.shadowBlur = ring === 6 ? 11 : 5
+        ctx.stroke()
+        ctx.shadowBlur = 0
+
+        const count = 42 + ring * 7
+        for (let tick = 0; tick < count; tick += 1) {
+          const angle = (tick / count) * Math.PI * 2
+          const major = tick % (ring % 2 === 0 ? 7 : 9) === 0
+          const inner = r - (major ? 8 : 3)
+          const outer = r + (major ? 7 : 2)
+          ctx.beginPath()
+          ctx.moveTo(Math.cos(angle) * inner, Math.sin(angle) * inner)
+          ctx.lineTo(Math.cos(angle) * outer, Math.sin(angle) * outer)
+          ctx.strokeStyle = major
+            ? 'rgba(225,29,56,0.42)'
+            : 'rgba(216,210,197,0.13)'
+          ctx.lineWidth = major ? 1.1 : 0.55
+          ctx.stroke()
+        }
+
+        // Moving illuminated sectors make the rings feel like independent mechanical rotors.
+        for (let arc = 0; arc < 3; arc += 1) {
+          const start = time * direction * (0.19 + ring * 0.012) + arc * (Math.PI * 2 / 3) + ring
+          ctx.beginPath()
+          ctx.arc(0, 0, r, start, start + 0.24 + (ring % 3) * 0.055)
+          ctx.strokeStyle = arc === 1
+            ? 'rgba(243,239,232,0.28)'
+            : 'rgba(225,29,56,0.64)'
+          ctx.lineWidth = ring === 6 ? 2.1 : 1.6
+          ctx.shadowColor = 'rgba(225,29,56,0.65)'
+          ctx.shadowBlur = 12
+          ctx.stroke()
+          ctx.shadowBlur = 0
+        }
+        ctx.restore()
+      }
+
+      // Fine radial spokes and orbiting nodes add parallax-like depth.
+      ctx.rotate(-spin * 0.35)
+      for (let spoke = 0; spoke < 36; spoke += 1) {
+        const angle = (spoke / 36) * Math.PI * 2
+        const inner = radius * 0.43
+        const outer = radius * (0.46 + (spoke % 3 === 0 ? 0.045 : 0.018))
+        ctx.beginPath()
+        ctx.moveTo(Math.cos(angle) * inner, Math.sin(angle) * inner)
+        ctx.lineTo(Math.cos(angle) * outer, Math.sin(angle) * outer)
+        ctx.strokeStyle = 'rgba(181,18,42,0.19)'
+        ctx.lineWidth = 0.7
+        ctx.stroke()
+      }
+      for (let node = 0; node < 8; node += 1) {
+        const angle = time * (node % 2 ? -0.13 : 0.17) + node * Math.PI / 4
+        const orbit = radius * (0.62 + (node % 3) * 0.075)
+        const x = Math.cos(angle) * orbit
+        const y = Math.sin(angle) * orbit
+        ctx.beginPath()
+        ctx.arc(x, y, node % 3 === 0 ? 2.2 : 1.25, 0, Math.PI * 2)
+        ctx.fillStyle = node % 3 === 0 ? 'rgba(243,239,232,0.48)' : 'rgba(225,29,56,0.72)'
+        ctx.shadowColor = 'rgba(225,29,56,0.7)'
+        ctx.shadowBlur = 9
+        ctx.fill()
+        ctx.shadowBlur = 0
+      }
+
+      // Inner calibration rings; intentionally faint so page text remains dominant.
+      ctx.beginPath()
+      ctx.arc(0, 0, radius * 0.405, 0, Math.PI * 2)
+      ctx.strokeStyle = 'rgba(216,210,197,0.075)'
+      ctx.lineWidth = 0.8
+      ctx.stroke()
+      ctx.restore()
+    }
+
     const drawEmbers = (delta: number, time: number) => {
       for (const ember of embers) {
         ember.y -= (ember.speed * delta * motionScale) / Math.max(height, 1)
@@ -233,6 +342,7 @@ export function GlobalBackground() {
       drawFog(elapsed)
       drawWaves(elapsed)
       drawRibbons(elapsed)
+      drawCountdownWheel(elapsed)
       drawEmbers(delta, elapsed)
       ctx.restore()
       drawVignette()
