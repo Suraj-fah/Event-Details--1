@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { GlobalBackground } from './GlobalEffects'
 
-type SectionId = 'overview' | 'prizes' | 'timeline' | 'venue' | 'guidelines'
+type SectionId = 'overview' | 'prizes' | 'timeline' | 'themes' | 'venue' | 'guidelines'
 
 const navigation: { id: SectionId; label: string }[] = [
   { id: 'overview', label: 'Overview' },
   { id: 'prizes', label: 'Prize Pool' },
   { id: 'timeline', label: 'Schedule' },
+  { id: 'themes', label: 'Themes' },
   { id: 'venue', label: 'Venue' },
   { id: 'guidelines', label: 'Guidelines' },
 ]
@@ -40,7 +41,7 @@ function App() {
             </button>
           ))}
         </nav>
-        <a className="top-cta" href="#registration">Registration info <span>↗</span></a>
+        <a className="top-cta" href="#login">Login / Sign Up <span>↗</span></a>
       </header>
 
       <section className="page-intro" id="top">
@@ -122,6 +123,7 @@ function App() {
           <article className="date-item highlight-date"><span className="date-dot" /><span className="date-status">HACKATHON DAY</span><strong>19 <small>FEB</small></strong><span className="date-year">2027</span></article>
         </div>
         <div className="duration-note"><span className="note-icon">!</span><p><strong>Event duration awaiting confirmation.</strong> The planning information currently contains both 24-hour and 45-hour references. The official duration will be displayed after organizer confirmation.</p></div>
+        <div className="calendar-register-action"><a className="top-cta" href="#register">REGISTER NOW <span>↗</span></a></div>
       </section>
 
       <section className="section schedule-section" id="timeline">
@@ -137,6 +139,22 @@ function App() {
             <p>Session names, start times, breaks, submission deadlines, and closing details will appear here after confirmation from the event organizers.</p>
           </div>
           <div className="schedule-bottom"><span>ALL TIMES WILL BE SHOWN IN IST (UTC+05:30)</span><span>STAY TUNED <b>↗</b></span></div>
+        </div>
+      </section>
+
+      <section className="section themes-section" id="themes">
+        <div className="section-heading">
+          <div><span className="section-index">04 / CHALLENGE TRACKS</span><h2>CHOOSE YOUR<br /><em>FRONTIER.</em></h2></div>
+          <p className="section-intro">Explore the official HACKUTSAV '27 challenge themes and build a solution that creates meaningful impact.</p>
+        </div>
+        <div className="schedule-panel">
+          <div className="schedule-top"><span>THEMES / HACKUTSAV '27</span><span className="pending-pill">OFFICIAL THEMES PENDING</span></div>
+          <div className="schedule-empty">
+            <div className="schedule-icon">✳</div>
+            <h3>THE CHALLENGE THEMES ARE COMING SOON.</h3>
+            <p>Official theme names, descriptions, and problem statements will be added here after confirmation from the event organizers.</p>
+          </div>
+          <div className="schedule-bottom"><span>BUILD FOR REAL-WORLD IMPACT</span><span>STAY TUNED <b>↗</b></span></div>
         </div>
       </section>
 
