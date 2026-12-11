@@ -81,41 +81,75 @@ export function GlobalBackground() {
     }
 
     const drawWaves = (time: number) => {
-      const waveColors = [
-        'rgba(107, 8, 23, 0.15)',
-        'rgba(181, 18, 42, 0.11)',
-        'rgba(216, 210, 197, 0.045)',
+      // Three translucent fabric sheets at different apparent depths.
+      const sheets = [
+        { y: 0.30, amp: 34, speed: 0.18, scale: 0.0031, color: 'rgba(107, 8, 23, 0.18)' },
+        { y: 0.52, amp: 47, speed: 0.14, scale: 0.0025, color: 'rgba(181, 18, 42, 0.12)' },
+        { y: 0.72, amp: 27, speed: 0.11, scale: 0.0038, color: 'rgba(216, 210, 197, 0.07)' },
       ]
-      for (let layer = 0; layer < 3; layer += 1) {
-        const baseY = height * (0.35 + layer * 0.16)
+
+      sheets.forEach((sheet, layer) => {
+        const baseY = height * sheet.y
+        const waveY = (x: number, offset = 0) =>
+          baseY
+          + Math.sin(x * sheet.scale + time * sheet.speed + layer + offset) * sheet.amp
+          + Math.sin(x * 0.00165 - time * 0.09 + layer * 1.7 + offset) * 34
+          + Math.sin(x * 0.007 + time * 0.12 + offset) * 8
+
+        // Soft shaded body gives each moving wave a raised, fabric-like surface.
         ctx.beginPath()
-        for (let x = -20; x <= width + 20; x += 12) {
-          const primary = Math.sin(x * (0.0032 + layer * 0.00035) + time * (0.18 + layer * 0.035)) * (30 + layer * 12)
-          const secondary = Math.sin(x * 0.008 + time * 0.13 + layer) * 10
-          const tertiary = Math.sin(x * 0.0017 - time * 0.1 + layer * 2) * 22
-          const y = baseY + primary + secondary + tertiary
-          if (x === -20) ctx.moveTo(x, y)
+        for (let x = -30; x <= width + 30; x += 10) {
+          const y = waveY(x)
+          if (x === -30) ctx.moveTo(x, y)
           else ctx.lineTo(x, y)
         }
-        ctx.lineTo(width + 20, height + 30)
-        ctx.lineTo(-20, height + 30)
+        for (let x = width + 30; x >= -30; x -= 10) {
+          ctx.lineTo(x, waveY(x, 0.42) + 48 + layer * 12)
+        }
         ctx.closePath()
-        const gradient = ctx.createLinearGradient(0, baseY - 80, 0, height)
-        gradient.addColorStop(0, waveColors[layer])
-        gradient.addColorStop(1, 'rgba(5, 5, 6, 0)')
-        ctx.fillStyle = gradient
+        const body = ctx.createLinearGradient(0, baseY - 75, 0, baseY + 105)
+        body.addColorStop(0, 'rgba(225, 29, 56, 0.015)')
+        body.addColorStop(0.36, sheet.color)
+        body.addColorStop(0.72, 'rgba(8, 5, 7, 0.22)')
+        body.addColorStop(1, 'rgba(5, 5, 6, 0)')
+        ctx.fillStyle = body
         ctx.fill()
+
+        // Fine contour lines read as a 3D mesh when the layers drift at different speeds.
+        for (let contour = 0; contour < 5; contour += 1) {
+          ctx.beginPath()
+          for (let x = -30; x <= width + 30; x += 9) {
+            const y = waveY(x, contour * 0.17) + contour * 8
+            if (x === -30) ctx.moveTo(x, y)
+            else ctx.lineTo(x, y)
+          }
+          const alpha = 0.035 + (4 - contour) * 0.012
+          ctx.strokeStyle = layer === 2
+            ? `rgba(216, 210, 197, ${alpha})`
+            : `rgba(225, 29, 56, ${alpha})`
+          ctx.lineWidth = contour === 0 ? 1.25 : 0.65
+          ctx.stroke()
+        }
+
+        // Specular edge catches the light as the fabric rolls.
         ctx.beginPath()
-        for (let x = -20; x <= width + 20; x += 12) {
-          const y = baseY + Math.sin(x * 0.0035 + time * 0.19 + layer) * (32 + layer * 10)
-            + Math.sin(x * 0.008 + time * 0.12) * 9
-          if (x === -20) ctx.moveTo(x, y)
+        for (let x = -30; x <= width + 30; x += 9) {
+          const y = waveY(x) - 2
+          if (x === -30) ctx.moveTo(x, y)
           else ctx.lineTo(x, y)
         }
-        ctx.strokeStyle = layer === 2 ? 'rgba(216,210,197,0.12)' : 'rgba(225,29,56,0.16)'
-        ctx.lineWidth = layer === 2 ? 0.8 : 1.1
+        const edge = ctx.createLinearGradient(0, baseY - 45, width, baseY + 45)
+        edge.addColorStop(0, 'rgba(181,18,42,0)')
+        edge.addColorStop(0.42, layer === 2 ? 'rgba(216,210,197,0.19)' : 'rgba(225,29,56,0.23)')
+        edge.addColorStop(0.78, 'rgba(181,18,42,0.08)')
+        edge.addColorStop(1, 'rgba(181,18,42,0)')
+        ctx.strokeStyle = edge
+        ctx.lineWidth = 1.3
+        ctx.shadowColor = 'rgba(181,18,42,0.22)'
+        ctx.shadowBlur = 9
         ctx.stroke()
-      }
+        ctx.shadowBlur = 0
+      })
     }
 
     const drawFog = (time: number) => {
