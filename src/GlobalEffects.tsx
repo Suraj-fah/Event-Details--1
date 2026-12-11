@@ -291,6 +291,40 @@ export function GlobalBackground() {
         ctx.shadowBlur = 0
       }
 
+      // Live countdown is painted directly onto the background canvas.
+      // It therefore sits behind all page content, inside the rotor's open centre.
+      const countdown = getCountdown()
+      const units = countdown.started
+        ? [{ value: 'EVENT', label: 'STATUS' }, { value: 'STARTED', label: '' }]
+        : [
+            { value: String(countdown.days).padStart(3, '0'), label: 'DAYS' },
+            { value: String(countdown.hours).padStart(2, '0'), label: 'HRS' },
+            { value: String(countdown.minutes).padStart(2, '0'), label: 'MIN' },
+            { value: String(countdown.seconds).padStart(2, '0'), label: 'SEC' },
+          ]
+
+      ctx.textAlign = 'center'
+      ctx.textBaseline = 'middle'
+      ctx.shadowColor = 'rgba(5,5,6,0.9)'
+      ctx.shadowBlur = 9
+      ctx.fillStyle = 'rgba(243,239,232,0.34)'
+      ctx.font = '600 9px Orbitron, sans-serif'
+      ctx.fillText('HACKATHON BEGINS IN', 0, -25)
+      const unitGap = Math.min(66, radius * 0.19)
+      const startX = -((units.length - 1) * unitGap) / 2
+      units.forEach((unit, index) => {
+        const x = startX + index * unitGap
+        ctx.fillStyle = 'rgba(243,239,232,0.52)'
+        ctx.font = `600 ${countdown.started ? 16 : Math.max(17, Math.min(29, radius * 0.085))}px Orbitron, sans-serif`
+        ctx.fillText(unit.value, x, 3)
+        if (unit.label) {
+          ctx.fillStyle = 'rgba(216,210,197,0.34)'
+          ctx.font = '600 7px Orbitron, sans-serif'
+          ctx.fillText(unit.label, x, 24)
+        }
+      })
+      ctx.shadowBlur = 0
+
       // Inner calibration rings; intentionally faint so page text remains dominant.
       ctx.beginPath()
       ctx.arc(0, 0, radius * 0.405, 0, Math.PI * 2)
