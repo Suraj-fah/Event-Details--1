@@ -548,3 +548,46 @@ main > :not(.global-background):not(.event-countdown) { position:relative; z-ind
   .countdown-units div { min-width: 39px !important; }
   .countdown-units strong { font-size: clamp(16px, 4.5vw, 21px) !important; }
 }
+
+
+/* Make the calendar registration action clearly visible above the timetable. */
+.calendar-register-action {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  position: relative !important;
+  z-index: 5 !important;
+  width: 100%;
+  margin: 30px auto 0 !important;
+  padding: 8px 0 0;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.calendar-register-action .top-cta {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px;
+  min-height: 48px;
+  padding: 14px 24px !important;
+  color: #ffffff !important;
+  background: #b5122a !important;
+  border: 1px solid #e11d38 !important;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: 1.2px;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  box-shadow: 0 0 22px rgba(181, 18, 42, .28);
+}
+.calendar-register-action .top-cta span {
+  color: #ffffff !important;
+  margin-left: 2px !important;
+}
+.calendar-register-action .top-cta:hover {
+  background: #e11d38 !important;
+}
