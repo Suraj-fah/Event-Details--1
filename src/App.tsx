@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { EventCountdown, GlobalBackground } from './GlobalEffects'
 
 type SectionId = 'overview' | 'timeline' | 'venue' | 'guidelines'
 
@@ -19,8 +20,8 @@ function App() {
 
   return (
     <main>
-      <div className="ambient ambient-one" />
-      <div className="ambient ambient-two" />
+      <GlobalBackground />
+      <EventCountdown />
 
       <header className="topbar">
         <a className="brand" href="#top" aria-label="HACKUTSAV home">
