@@ -291,6 +291,12 @@ export function GlobalBackground() {
         ctx.shadowBlur = 0
       }
 
+      // Keep the countdown upright and steady while the surrounding rotor spins.
+      // The spokes above rotate the current canvas by -spin * 0.35; cancel that
+      // rotation only for the text, while retaining the background's 3D tilt.
+      ctx.save()
+      ctx.rotate(spin * 0.35)
+
       // Live countdown is painted directly onto the background canvas.
       // It therefore sits behind all page content, inside the rotor's open centre.
       const countdown = getCountdown()
@@ -324,6 +330,7 @@ export function GlobalBackground() {
         }
       })
       ctx.shadowBlur = 0
+      ctx.restore()
 
       // Inner calibration rings; intentionally faint so page text remains dominant.
       ctx.beginPath()
