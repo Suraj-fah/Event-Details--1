@@ -43,42 +43,17 @@ function App() {
         <a className="top-cta" href="#registration">Registration info <span>↗</span></a>
       </header>
 
-      <section className="hero" id="top">
-        <div className="hero-copy">
-          <div className="eyebrow"><span className="live-dot" /> THE NEXT ERA STARTS HERE</div>
-          <p className="hero-kicker">COLLABORATE. CREATE. DISRUPT.</p>
-          <h1>HACKUTSAV <span>'27</span></h1>
-          <p className="hero-subtitle">NEXT ERA <strong>HACKATHON</strong></p>
-          <p className="hero-description">
-            A space for bold ideas, curious minds, and teams ready to build what comes next.
-            Explore the event details and get ready to create.
-          </p>
-          <div className="hero-actions">
-            <button className="button button-primary" onClick={() => goToSection('overview')} type="button">
-              Explore event <span>↓</span>
-            </button>
-            <button className="button button-ghost" onClick={() => goToSection('timeline')} type="button">
-              View schedule <span>↗</span>
-            </button>
+      <section className="page-intro" id="top">
+        <div className="page-breadcrumb"><span>PORTAL</span><b>/</b><span>EVENTS</span><b>/</b><strong>EVENT DETAILS</strong></div>
+        <div className="page-intro-main">
+          <div>
+            <span className="section-index">HACKUTSAV '27 / EVENT INFORMATION</span>
+            <h1>EVENT <em>DETAILS.</em></h1>
+            <p>Explore the essential information for HACKUTSAV '27 — key dates, programme, venue and participant guidelines.</p>
           </div>
-          <div className="hero-meta">
-            <div><span className="meta-label">EVENT DATE</span><strong>19 FEB 2027</strong></div>
-            <i />
-            <div><span className="meta-label">TIME ZONE</span><strong>IST · UTC+05:30</strong></div>
-          </div>
+          <div className="page-event-stamp"><span>THE NEXT ERA</span><strong>19<span> FEB</span></strong><small>2027 · IST</small></div>
         </div>
-
-        <div className="hero-art" aria-label="Abstract crimson event graphic">
-          <div className="art-orbit orbit-a" />
-          <div className="art-orbit orbit-b" />
-          <div className="art-core"><span>H</span><small>27</small></div>
-          <div className="art-cross cross-one" />
-          <div className="art-cross cross-two" />
-          <div className="art-label label-top">INNOVATION / 2027</div>
-          <div className="art-label label-bottom">BUILD THE UNBUILT</div>
-          <div className="art-index">01<span>—</span>04</div>
-        </div>
-        <div className="hero-bottomline"><span>EVENT INTELLIGENCE / 001</span><span>SCROLL TO EXPLORE ↓</span></div>
+        <div className="page-intro-rule"><span>EVENT INTELLIGENCE / 001</span><span>ALL TIMES IN IST (UTC+05:30)</span></div>
       </section>
 
       <section className="section overview-section" id="overview">
