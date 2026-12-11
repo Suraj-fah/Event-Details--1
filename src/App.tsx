@@ -145,17 +145,56 @@ function App() {
       <section className="section themes-section" id="themes">
         <div className="section-heading">
           <div><span className="section-index">04 / CHALLENGE TRACKS</span><h2>CHOOSE YOUR<br /><em>FRONTIER.</em></h2></div>
-          <p className="section-intro">Explore the official HACKUTSAV '27 challenge themes and build a solution that creates meaningful impact.</p>
+          <p className="section-intro">Explore the nine HACKUTSAV '27 themes and build a solution that creates meaningful impact.</p>
         </div>
-        <div className="schedule-panel">
-          <div className="schedule-top"><span>THEMES / HACKUTSAV '27</span><span className="pending-pill">OFFICIAL THEMES PENDING</span></div>
-          <div className="schedule-empty">
-            <div className="schedule-icon">✳</div>
-            <h3>THE CHALLENGE THEMES ARE COMING SOON.</h3>
-            <p>Official theme names, descriptions, and problem statements will be added here after confirmation from the event organizers.</p>
-          </div>
-          <div className="schedule-bottom"><span>BUILD FOR REAL-WORLD IMPACT</span><span>STAY TUNED <b>↗</b></span></div>
+        <div className="info-grid themes-grid">
+          <article className="info-card feature-card">
+            <span className="card-number">01</span><span className="card-symbol">✳</span>
+            <p className="card-label">THEME 01</p><h3>AGRITECH</h3>
+            <p>Use technology to improve farming, crop productivity, food quality, and the journey from farm to market.</p>
+          </article>
+          <article className="info-card">
+            <span className="card-number">02</span><span className="card-symbol">♧</span>
+            <p className="card-label">THEME 02</p><h3>GREENTECH</h3>
+            <p>Create solutions for clean energy, efficient use of resources, less pollution, and a healthier environment.</p>
+          </article>
+          <article className="info-card">
+            <span className="card-number">03</span><span className="card-symbol">✚</span>
+            <p className="card-label">THEME 03</p><h3>HEALTHTECH</h3>
+            <p>Improve healthcare access, early detection, digital health services, and overall well-being.</p>
+          </article>
+          <article className="info-card">
+            <span className="card-number">04</span><span className="card-symbol">▤</span>
+            <p className="card-label">THEME 04</p><h3>EDUTECH</h3>
+            <p>Make learning more accessible and engaging through education tools, personalized learning, and skill development.</p>
+          </article>
+          <article className="info-card">
+            <span className="card-number">05</span><span className="card-symbol">⌑</span>
+            <p className="card-label">THEME 05</p><h3>CYBER SECURITY</h3>
+            <p>Protect people and digital systems through safer online experiences, privacy, identity protection, and secure data.</p>
+          </article>
+          <article className="info-card">
+            <span className="card-number">06</span><span className="card-symbol">₹</span>
+            <p className="card-label">THEME 06</p><h3>FINTECH</h3>
+            <p>Build useful financial tools for secure payments, money management, financial literacy, and wider access to services.</p>
+          </article>
+          <article className="info-card">
+            <span className="card-number">07</span><span className="card-symbol">◈</span>
+            <p className="card-label">THEME 07</p><h3>GAMETECH</h3>
+            <p>Explore game development, interactive experiences, creative storytelling, and esports-related ideas.</p>
+          </article>
+          <article className="info-card">
+            <span className="card-number">08</span><span className="card-symbol">⌘</span>
+            <p className="card-label">THEME 08</p><h3>MULTIDISCIPLINARY</h3>
+            <p>Combine knowledge and ideas from different fields to solve complex problems in new ways.</p>
+          </article>
+          <article className="info-card">
+            <span className="card-number">09</span><span className="card-symbol">✧</span>
+            <p className="card-label">THEME 09</p><h3>OPEN INNOVATION</h3>
+            <p>Bring forward original ideas and emerging technologies that address meaningful problems beyond the other themes.</p>
+          </article>
         </div>
+        <div className="schedule-bottom"><span>BUILD FOR REAL-WORLD IMPACT</span><span>9 THEMES <b>✳</b></span></div>
       </section>
 
       <section className="section venue-section" id="venue">
