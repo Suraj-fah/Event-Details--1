@@ -194,7 +194,8 @@ h2 em, .venue-copy h3 em { color: var(--crimson); font-style: normal; }
 }
 body { background: var(--obsidian); }
 main { overflow: visible; isolation: isolate; }
-main > :not(.global-background) { position: relative; z-index: 1; }
+main > :not(.global-background):not(.event-countdown) { position: relative; z-index: 1; }
+main > .event-countdown { position: fixed; z-index: 50; }
 .global-background {
   position: fixed;
   inset: 0;
@@ -213,8 +214,8 @@ main > :not(.global-background) { position: relative; z-index: 1; }
 .event-countdown {
   position: fixed;
   z-index: 30;
-  top: 98px;
-  right: max(22px, calc((100vw - 1320px) / 2 + 22px));
+  top: 96px;
+  right: 24px;
   width: 286px;
   padding: 15px 17px 12px;
   color: var(--silver-highlight);
@@ -315,4 +316,23 @@ main > :not(.global-background) { position: relative; z-index: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   .countdown-pulse { animation: none; }
+}
+
+
+/* Additional depth cues for the full-screen motion environment */
+.global-background {
+  background:
+    radial-gradient(ellipse at 16% 18%, rgba(88, 8, 25, .42), transparent 38%),
+    radial-gradient(ellipse at 82% 68%, rgba(54, 7, 18, .32), transparent 42%),
+    linear-gradient(145deg, #090507 0%, #050506 52%, #080507 100%);
+}
+.event-countdown {
+  transform: translateZ(0);
+  isolation: isolate;
+}
+.event-countdown::before {
+  box-shadow: 0 0 12px rgba(225, 29, 56, .6);
+}
+@media (max-width: 650px) {
+  .event-countdown { top: 82px; right: 12px; }
 }
