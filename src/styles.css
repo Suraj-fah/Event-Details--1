@@ -32,6 +32,8 @@ main { position: relative; overflow: visible; }
 .nav-link.active::after { content: ''; display: block; height: 2px; background: var(--crimson); margin-top: 8px; }
 .top-cta { font-size: 11px; font-weight: 700; border: 1px solid var(--line); padding: 12px 16px; }
 .top-cta span { color: var(--crimson); margin-left: 8px; }
+.calendar-register-action { display: flex; justify-content: center; margin-top: 30px; }
+.calendar-register-action .top-cta { display: inline-flex; align-items: center; justify-content: center; }
 .hero { min-height: 690px; max-width: 1320px; padding: 100px 7.5% 55px; margin: auto; position: relative; display: flex; align-items: center; }
 .hero-copy { max-width: 650px; position: relative; z-index: 1; }
 .eyebrow, .hero-kicker, .section-index, .card-label, .card-foot, .meta-label, .date-status, .schedule-top, .schedule-bottom, .venue-graphic > span, .footer-bottom { font-size: 9px; letter-spacing: 2px; font-weight: 700; }
