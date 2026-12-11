@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { GlobalBackground } from './GlobalEffects'
 
-type SectionId = 'overview' | 'timeline' | 'venue' | 'guidelines'
+type SectionId = 'overview' | 'prizes' | 'timeline' | 'venue' | 'guidelines'
 
 const navigation: { id: SectionId; label: string }[] = [
   { id: 'overview', label: 'Overview' },
+  { id: 'prizes', label: 'Prize Pool' },
   { id: 'timeline', label: 'Schedule' },
   { id: 'venue', label: 'Venue' },
   { id: 'guidelines', label: 'Guidelines' },
@@ -80,6 +81,34 @@ function App() {
             <span className="card-foot">CONTACT DETAILS PENDING</span>
           </article>
         </div>
+      </section>
+
+      <section className="section overview-section" id="prizes">
+        <div className="section-heading">
+          <div><span className="section-index">PRIZE POOL / REWARDS</span><h2>BUILD BIG.<br /><em>WIN BIG.</em></h2></div>
+          <p className="section-intro">Compete at HACKUTSAV '27 for a share of the total prize pool of ₹50,000.</p>
+        </div>
+        <div className="info-grid">
+          <article className="info-card feature-card">
+            <span className="card-number">01</span><span className="card-symbol">✳</span>
+            <p className="card-label">FIRST PRIZE</p><h3>₹24,000</h3>
+            <p>Top prize awarded to the first-place team.</p>
+            <span className="card-foot">1ST PLACE</span>
+          </article>
+          <article className="info-card">
+            <span className="card-number">02</span><span className="card-symbol">✦</span>
+            <p className="card-label">SECOND PRIZE</p><h3>₹16,000</h3>
+            <p>Prize awarded to the second-place team.</p>
+            <span className="card-foot">2ND PLACE</span>
+          </article>
+          <article className="info-card">
+            <span className="card-number">03</span><span className="card-symbol">✧</span>
+            <p className="card-label">THIRD PRIZE</p><h3>₹10,000</h3>
+            <p>Prize awarded to the third-place team.</p>
+            <span className="card-foot">3RD PLACE</span>
+          </article>
+        </div>
+        <div className="duration-note"><span className="note-icon">₹</span><p><strong>TOTAL PRIZE POOL: ₹50,000.</strong> The first, second, and third prizes add up to the announced total prize pool.</p></div>
       </section>
 
       <section className="section registration-section" id="registration">
