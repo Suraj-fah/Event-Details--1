@@ -513,3 +513,36 @@ main > :not(.global-background):not(.event-countdown) { position:relative; z-ind
   .countdown-units i { font-size: 11px; }
   .countdown-footer { font-size: 6px; }
 }
+
+/* Countdown text visually embedded in the open centre of the canvas background rotor. */
+.event-countdown {
+  position: fixed !important; top: 49vh !important; left: 50% !important; right: auto !important;
+  z-index: 2 !important; width: min(390px, 82vw) !important; padding: 0 !important; margin: 0 !important;
+  transform: translate(-50%, -50%) !important; display: flex !important; flex-direction: column;
+  align-items: center; text-align: center; background: transparent !important; border: 0 !important;
+  clip-path: none !important; box-shadow: none !important; backdrop-filter: none !important;
+  pointer-events: none; isolation: auto !important;
+}
+.event-countdown::before, .event-countdown::after { display: none !important; }
+.countdown-heading {
+  justify-content: center; color: rgba(243,239,232,.94) !important;
+  text-shadow: 0 1px 8px #050506, 0 0 12px rgba(5,5,6,.95); font-size: clamp(7px, .72vw, 9px);
+}
+.countdown-units { justify-content: center !important; gap: clamp(5px, 1vw, 13px) !important; margin: 12px 0 8px !important; }
+.countdown-units div { min-width: clamp(43px, 5vw, 62px) !important; }
+.countdown-units strong {
+  color: #fffaf4 !important; font-size: clamp(19px, 2.35vw, 29px) !important;
+  text-shadow: 0 2px 5px #050506, 0 0 14px rgba(225,29,56,.72) !important;
+}
+.countdown-units span { color: #d8d2c5 !important; text-shadow: 0 1px 5px #050506; }
+.countdown-units i { color: #ff2947 !important; text-shadow: 0 1px 5px #050506; }
+.countdown-footer {
+  border: 0 !important; padding-top: 0 !important; color: #e0d9d2 !important;
+  text-shadow: 0 1px 6px #050506;
+}
+@media (max-width: 650px) {
+  .event-countdown { top: 49vh !important; width: 90vw !important; }
+  .countdown-units { gap: 4px !important; }
+  .countdown-units div { min-width: 39px !important; }
+  .countdown-units strong { font-size: clamp(16px, 4.5vw, 21px) !important; }
+}
