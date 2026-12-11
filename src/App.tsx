@@ -123,7 +123,7 @@ function App() {
           <article className="date-item highlight-date"><span className="date-dot" /><span className="date-status">HACKATHON DAY</span><strong>19 <small>FEB</small></strong><span className="date-year">2027</span></article>
         </div>
         <div className="duration-note"><span className="note-icon">!</span><p><strong>Event duration awaiting confirmation.</strong> The planning information currently contains both 24-hour and 45-hour references. The official duration will be displayed after organizer confirmation.</p></div>
-        <div className="calendar-register-action"><a className="top-cta" href="#register">REGISTER NOW <span>↗</span></a></div>
+        <div className="calendar-register-action"><a className="top-cta" href="#registration">REGISTER NOW <span>↗</span></a></div>
       </section>
 
       <section className="section schedule-section" id="timeline">
