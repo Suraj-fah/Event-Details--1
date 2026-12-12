@@ -222,11 +222,26 @@ function App() {
       <section className="section guidelines-section" id="guidelines">
         <div className="section-heading compact-heading">
           <div><span className="section-index">05 / PARTICIPANT INFORMATION</span><h2>KNOW BEFORE<br /><em>YOU BUILD.</em></h2></div>
-          <p className="section-intro">Important participation rules and registration conditions will be published here.</p>
+          <p className="section-intro">Please read all 16 event rules and participant responsibilities carefully before attending HACKUTSAV '27.</p>
         </div>
-        <div className="guideline-row"><span>01</span><div><h3>PARTICIPATION RULES</h3><p>Official eligibility, team-size limits, and participation requirements are awaiting organizer confirmation.</p></div><b>↗</b></div>
-        <div className="guideline-row"><span>02</span><div><h3>REGISTRATION CONDITIONS</h3><p>Registration confirmation, required details, and any applicable conditions will be announced officially.</p></div><b>↗</b></div>
-        <div className="guideline-row"><span>03</span><div><h3>EVENT INSTRUCTIONS</h3><p>Rules for submissions, conduct, intellectual property, and participant responsibilities will be shared before the event.</p></div><b>↗</b></div>
+        <div className="guideline-list">
+          <div className="guideline-row"><span>01</span><div><h3>ACCOMMODATION</h3><p>No accommodation or stay arrangements will be provided inside the campus.</p></div></div>
+          <div className="guideline-row"><span>02</span><div><h3>FRESH-UP FACILITIES</h3><p>Participants who require fresh-up facilities should contact the organizing team in advance.</p></div></div>
+          <div className="guideline-row"><span>03</span><div><h3>WHAT TO BRING</h3><p>Bring your own laptop, charger, extension box, water bottle, and any other necessary personal items.</p></div></div>
+          <div className="guideline-row"><span>04</span><div><h3>FOOD RESTRICTIONS</h3><p>Non-vegetarian food is not allowed inside the campus.</p></div></div>
+          <div className="guideline-row"><span>05</span><div><h3>MOVEMENT RESTRICTIONS</h3><p>Participants must remain within the campus and event premises during the hackathon and should not leave without following the organizers' instructions.</p></div></div>
+          <div className="guideline-row"><span>06</span><div><h3>DRESS CODE</h3><p>Wear formal or decent casual attire. Sleeveless clothing and shorts are not allowed; full-length trousers are required.</p></div></div>
+          <div className="guideline-row"><span>07</span><div><h3>REPORTING TIME</h3><p>Participants must report to the campus before the scheduled event time.</p></div></div>
+          <div className="guideline-row"><span>08</span><div><h3>PROHIBITED ITEMS</h3><p>Alcohol, smoking, drugs, weapons, and crackers are strictly prohibited inside the campus.</p></div></div>
+          <div className="guideline-row"><span>09</span><div><h3>VIOLATION OF RULES</h3><p>Strict action may be taken against participants who violate event rules and regulations.</p></div></div>
+          <div className="guideline-row"><span>10</span><div><h3>PERSONAL BELONGINGS</h3><p>Organizers will not be responsible for loss of or damage to participants' personal belongings. Keep your valuables secure.</p></div></div>
+          <div className="guideline-row"><span>11</span><div><h3>CAMPUS PROPERTY</h3><p>Do not damage college or campus property. Any damage caused will be taken seriously.</p></div></div>
+          <div className="guideline-row"><span>12</span><div><h3>CODE OF CONDUCT</h3><p>Maintain discipline and treat fellow participants, volunteers, judges, and organizers respectfully.</p></div></div>
+          <div className="guideline-row"><span>13</span><div><h3>REGISTRATION CANCELLATION</h3><p>Organizers reserve the right to cancel a participant's registration in case of serious violations of event rules.</p></div></div>
+          <div className="guideline-row"><span>14</span><div><h3>EMERGENCY SITUATIONS</h3><p>During emergencies, follow the instructions of the organizers and college authorities.</p></div></div>
+          <div className="guideline-row"><span>15</span><div><h3>PROJECT SUBMISSION DEADLINE</h3><p>All projects must be submitted within the deadline announced by the organizers.</p></div></div>
+          <div className="guideline-row"><span>16</span><div><h3>CERTIFICATES</h3><p>Participation certificates will be distributed to all participants at the end of the event session.</p></div></div>
+        </div>
       </section>
 
       <section className="section about-section" id="about">
