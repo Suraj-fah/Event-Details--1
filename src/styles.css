@@ -636,3 +636,82 @@ main > .topbar {
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
+
+/* Venue redesign: keep the selected campus photo as a full-panel,
+   softly blurred background, strongest on the right and faded behind text on the left. */
+.venue-panel {
+  display: block !important;
+  position: relative !important;
+  min-height: 390px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #080607 !important;
+}
+.venue-panel .venue-photo {
+  position: absolute !important;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  display: block;
+}
+.venue-panel .venue-photo img {
+  filter: blur(5px) brightness(.62) saturate(.82);
+  transform: scale(1.06);
+  object-position: 72% center;
+}
+.venue-panel .venue-photo-shade {
+  background:
+    linear-gradient(90deg,
+      rgba(5,5,6,.96) 0%,
+      rgba(5,5,6,.91) 30%,
+      rgba(5,5,6,.76) 53%,
+      rgba(5,5,6,.38) 100%),
+    linear-gradient(180deg, rgba(5,5,6,.22), rgba(5,5,6,.48));
+}
+.venue-panel .venue-photo > span {
+  left: auto;
+  right: 18px;
+  bottom: 17px;
+  z-index: 1;
+  background: rgba(5,5,6,.62);
+}
+.venue-panel .venue-copy {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 390px;
+  padding: 48px 54px;
+  background: transparent;
+}
+.venue-panel .venue-copy h3 {
+  max-width: 720px;
+  text-shadow: 0 2px 16px rgba(0,0,0,.72);
+}
+.venue-panel .venue-copy p {
+  max-width: 620px;
+  color: #d0c9cb;
+  text-shadow: 0 2px 10px rgba(0,0,0,.9);
+}
+.venue-panel .venue-copy .card-label {
+  color: #d2aab2;
+}
+@media(max-width:650px) {
+  .venue-panel { min-height: 0; }
+  .venue-panel .venue-copy {
+    min-height: 390px;
+    padding: 30px 25px 58px;
+  }
+  .venue-panel .venue-photo img { object-position: 68% center; }
+  .venue-panel .venue-photo-shade {
+    background:
+      linear-gradient(90deg, rgba(5,5,6,.91), rgba(5,5,6,.72)),
+      linear-gradient(180deg, rgba(5,5,6,.22), rgba(5,5,6,.55));
+  }
+  .venue-panel .venue-photo > span {
+    right: 12px;
+    bottom: 10px;
+    font-size: 6px;
+  }
+}
