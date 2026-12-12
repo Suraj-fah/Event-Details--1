@@ -731,3 +731,27 @@ main > .topbar {
     font-size: 10px;
   }
 }
+
+
+/* Matching 3D hover treatment for participant guideline rows. */
+.guideline-list .guideline-row {
+  transform: perspective(900px) translateY(0) rotateX(0) rotateY(0);
+  transform-style: preserve-3d;
+  transition: transform .38s cubic-bezier(.2,.75,.25,1), box-shadow .38s ease, border-color .38s ease, background .38s ease;
+  will-change: transform;
+}
+.guideline-list .guideline-row:hover {
+  transform: perspective(900px) translateY(-6px) rotateX(2deg) rotateY(-1.5deg);
+  border-color: rgba(225,29,56,.68);
+  box-shadow: 0 18px 34px rgba(0,0,0,.38), 0 0 22px rgba(181,18,42,.12), inset 0 1px 0 rgba(243,239,232,.1);
+}
+.guideline-list .guideline-row > * {
+  transform: translateZ(8px);
+}
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .guideline-list .guideline-row,
+  .guideline-list .guideline-row:hover {
+    transform: none;
+    transition: none;
+  }
+}
