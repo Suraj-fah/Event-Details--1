@@ -1149,3 +1149,64 @@ main > .topbar {
   outline: 2px solid #c58b68;
   outline-offset: 4px;
 }
+
+
+/* Contact Us: role labels on the left, team members grouped on the right. */
+.contact-copy .contact-group {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  margin-top: 14px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(216, 210, 197, .16);
+}
+.contact-copy .contact-group-label {
+  padding-top: 4px;
+  color: #c58b68;
+  font: 700 10px/1.6 'Orbitron', sans-serif;
+  letter-spacing: 1.1px;
+}
+.contact-copy .contact-group-people {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.contact-copy .contact-person {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 0 0 10px;
+  border: 0;
+  border-bottom: 1px solid rgba(216, 210, 197, .09);
+  background: transparent;
+}
+.contact-copy .contact-person:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.contact-copy .contact-name {
+  color: var(--silver-highlight);
+  font: 600 14px/1.5 'DM Sans', sans-serif;
+}
+.contact-copy .contact-person a {
+  color: var(--cream);
+  font-size: 12px;
+  white-space: nowrap;
+}
+@media (max-width: 650px) {
+  .contact-copy .contact-group {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 14px 0;
+  }
+  .contact-copy .contact-group-label {
+    font-size: 10px;
+  }
+  .contact-copy .contact-person {
+    align-items: flex-start;
+  }
+}
