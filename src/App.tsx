@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { GlobalBackground } from './GlobalEffects'
 
 type SectionId = 'overview' | 'prizes' | 'timeline' | 'themes' | 'venue' | 'guidelines'
@@ -14,6 +14,23 @@ const navigation: { id: SectionId; label: string }[] = [
 
 function App() {
   const [activeSection, setActiveSection] = useState<SectionId>('overview')
+  const navRef = useRef<HTMLElement | null>(null)
+  const indicatorRef = useRef<HTMLSpanElement | null>(null)
+
+  useEffect(() => {
+    const updateIndicator = () => {
+      const activeLink = navRef.current?.querySelector<HTMLButtonElement>('.nav-link.active')
+      const indicator = indicatorRef.current
+      if (!activeLink || !indicator) return
+
+      indicator.style.width = `${activeLink.offsetWidth}px`
+      indicator.style.transform = `translateX(${activeLink.offsetLeft}px)`
+    }
+
+    updateIndicator()
+    window.addEventListener('resize', updateIndicator)
+    return () => window.removeEventListener('resize', updateIndicator)
+  }, [activeSection])
 
   useEffect(() => {
     const updateActiveSection = () => {
@@ -61,7 +78,7 @@ function App() {
           <span className="brand-mark">H<span>+</span></span>
           <span className="brand-name">HACKUTSAV<span>'27</span></span>
         </a>
-        <nav className="desktop-nav" aria-label="Main navigation">
+        <nav className="desktop-nav" aria-label="Main navigation" ref={navRef}>
           {navigation.map((item) => (
             <button
               className={activeSection === item.id ? 'nav-link active' : 'nav-link'}
@@ -72,8 +89,9 @@ function App() {
               {item.label}
             </button>
           ))}
+          <span className="nav-indicator" ref={indicatorRef} aria-hidden="true" />
         </nav>
-        <a className="top-cta" href="#login">Login / Sign Up <span>↗</span></a>
+        <a className={activeSection === 'guidelines' ? 'top-cta login-glow' : 'top-cta'} href="#login">Login / Sign Up <span>↗</span></a>
       </header>
 
       <section className="page-intro" id="top">
