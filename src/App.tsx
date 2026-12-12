@@ -16,28 +16,41 @@ function App() {
   const [activeSection, setActiveSection] = useState<SectionId>('overview')
 
   useEffect(() => {
-    const sections = navigation
-      .map((item) => document.getElementById(item.id))
-      .filter((section): section is HTMLElement => section !== null)
+    let frame = 0
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleSections = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
+    const updateActiveSection = () => {
+      window.cancelAnimationFrame(frame)
+      frame = window.requestAnimationFrame(() => {
+        const header = document.querySelector<HTMLElement>('.topbar')
+        const activationLine = (header?.getBoundingClientRect().bottom ?? 0) + 32
+        let currentSection: SectionId = 'overview'
 
-        if (visibleSections.length > 0) {
-          setActiveSection(visibleSections[0].target.id as SectionId)
+        for (const item of navigation) {
+          const section = document.getElementById(item.id)
+          if (section && section.getBoundingClientRect().top <= activationLine) {
+            currentSection = item.id
+          }
         }
-      },
-      {
-        rootMargin: '-18% 0px -62% 0px',
-        threshold: [0, 0.1, 0.25, 0.5],
-      },
-    )
 
-    sections.forEach((section) => observer.observe(section))
-    return () => observer.disconnect()
+        const atPageBottom =
+          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8
+        if (atPageBottom) currentSection = 'guidelines'
+
+        setActiveSection((previous) =>
+          previous === currentSection ? previous : currentSection,
+        )
+      })
+    }
+
+    updateActiveSection()
+    window.addEventListener('scroll', updateActiveSection, { passive: true })
+    window.addEventListener('resize', updateActiveSection)
+
+    return () => {
+      window.cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', updateActiveSection)
+      window.removeEventListener('resize', updateActiveSection)
+    }
   }, [])
 
   const goToSection = (id: SectionId) => {
