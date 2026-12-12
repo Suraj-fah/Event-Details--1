@@ -1174,8 +1174,9 @@ main > .topbar {
 }
 .contact-copy .contact-person {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
   flex-wrap: wrap;
   gap: 6px 16px;
   margin: 0;
