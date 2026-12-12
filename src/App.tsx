@@ -109,7 +109,7 @@ function App() {
             <h1>EVENT <em>DETAILS.</em></h1>
             <p>Explore the essential information for HACKUTSAV '27 — key dates, programme, venue and participant guidelines.</p>
           </div>
-          <div className="page-event-stamp"><span>THE NEXT ERA</span><strong>19<span> FEB</span></strong><small>2027 · IST</small></div>
+          <div className="page-event-stamp"><span>THE NEXT ERA</span><strong>05<span> MAR</span></strong><small>2027 · IST</small></div>
         </div>
         <div className="page-intro-rule"><span>EVENT INTELLIGENCE / 001</span><span>ALL TIMES IN IST (UTC+05:30)</span></div>
       </section>
