@@ -715,3 +715,60 @@ main > .topbar {
     font-size: 6px;
   }
 }
+
+
+/* Venue photo split: blurred campus image behind the details on the left,
+   with the original photo kept clear on the right. */
+.venue-panel::before {
+  content: "";
+  position: absolute;
+  inset: -12px 38% -12px -12px;
+  z-index: 0;
+  background-image: url("https://images.shiksha.com/mediadata/images/1705321561php91buHD.jpeg");
+  background-size: cover;
+  background-position: 72% center;
+  filter: blur(9px) brightness(.48) saturate(.82);
+  transform: scale(1.04);
+  pointer-events: none;
+}
+.venue-panel .venue-photo img {
+  filter: none !important;
+  transform: none !important;
+  object-position: 72% center;
+  clip-path: inset(0 0 0 52%);
+}
+.venue-panel .venue-photo-shade {
+  background:
+    linear-gradient(90deg,
+      rgba(5,5,6,.62) 0%,
+      rgba(5,5,6,.42) 42%,
+      rgba(5,5,6,.12) 62%,
+      rgba(5,5,6,.08) 100%),
+    linear-gradient(180deg, rgba(5,5,6,.10), rgba(5,5,6,.30));
+}
+.venue-panel .venue-copy {
+  width: 58%;
+  min-height: 390px;
+  padding: 42px 42px;
+}
+.venue-panel .venue-copy h3 { max-width: 100%; }
+.venue-panel .venue-copy p { max-width: 100%; }
+@media(max-width:650px) {
+  .venue-panel::before {
+    inset: -10px 32% -10px -10px;
+    background-position: 68% center;
+    filter: blur(8px) brightness(.42) saturate(.8);
+  }
+  .venue-panel .venue-photo img {
+    object-position: 68% center;
+    clip-path: inset(0 0 0 58%);
+  }
+  .venue-panel .venue-photo-shade {
+    background: linear-gradient(90deg, rgba(5,5,6,.58), rgba(5,5,6,.16) 70%, rgba(5,5,6,.12));
+  }
+  .venue-panel .venue-copy {
+    width: 100%;
+    min-height: 390px;
+    padding: 30px 25px 58px;
+  }
+}
