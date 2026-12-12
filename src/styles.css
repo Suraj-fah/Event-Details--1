@@ -1033,3 +1033,86 @@ main > .topbar {
     0 0 16px #ff8293,
     0 0 28px #e11d38 !important;
 }
+
+
+/* Latest refinement: make the event tagline more prominent and the countdown unmistakably bright. */
+.event-tagline-top {
+  font-size: clamp(22px, 2.05vw, 29px) !important;
+  font-weight: 900 !important;
+  letter-spacing: 3.6px !important;
+  line-height: 1.2 !important;
+  padding-left: 16px !important;
+  margin-top: 17px !important;
+  text-shadow:
+    0 0 5px rgba(255,250,244,.42),
+    0 0 16px rgba(255,250,244,.3),
+    0 0 28px rgba(225,29,56,.62) !important;
+}
+.event-tagline-top span {
+  color: #ff7187 !important;
+  text-shadow: 0 0 8px #ff526d, 0 0 20px rgba(225,29,56,1) !important;
+}
+@media (max-width: 650px) {
+  .event-tagline-top {
+    font-size: clamp(18px, 5.6vw, 23px) !important;
+    letter-spacing: 2.4px !important;
+    padding-left: 12px !important;
+    margin-top: 14px !important;
+  }
+}
+
+/* High-contrast countdown: bright ivory-white faces with a defined dark edge and crimson halo. */
+.event-countdown .countdown-heading,
+.event-countdown .countdown-footer {
+  color: #fffdf8 !important;
+  -webkit-text-fill-color: #fffdf8 !important;
+  -webkit-text-stroke: .55px #fffdf8 !important;
+  opacity: 1 !important;
+  text-shadow:
+    0 1px 2px #000 !important;
+  text-shadow:
+    0 1px 2px #000,
+    0 0 5px #000,
+    0 0 10px #fffdf8,
+    0 0 22px rgba(255,253,248,.98),
+    0 0 34px rgba(255,255,255,.82),
+    0 0 42px rgba(225,29,56,.9) !important;
+}
+.event-countdown .countdown-units strong {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  -webkit-text-stroke: 1.35px #ffffff !important;
+  opacity: 1 !important;
+  font-weight: 900 !important;
+  text-shadow:
+    0 1px 2px #000,
+    0 0 5px #000,
+    0 0 9px #fff,
+    0 0 18px #fff,
+    0 0 30px rgba(255,255,255,1),
+    0 0 44px rgba(255,250,244,1),
+    0 0 58px rgba(225,29,56,1) !important;
+}
+.event-countdown .countdown-units span {
+  color: #fffdf8 !important;
+  -webkit-text-fill-color: #fffdf8 !important;
+  -webkit-text-stroke: .5px #fffdf8 !important;
+  opacity: 1 !important;
+  font-weight: 900 !important;
+  text-shadow:
+    0 1px 2px #000,
+    0 0 4px #000,
+    0 0 8px #fff,
+    0 0 17px rgba(255,255,255,1),
+    0 0 24px rgba(225,29,56,.72) !important;
+}
+.event-countdown .countdown-units i {
+  color: #ff8298 !important;
+  -webkit-text-fill-color: #ff8298 !important;
+  opacity: 1 !important;
+  text-shadow:
+    0 1px 2px #000,
+    0 0 8px #fff,
+    0 0 17px #ff8298,
+    0 0 30px #e11d38 !important;
+}
