@@ -260,10 +260,10 @@ function App() {
           <p className="section-intro">HACKUTSAV '27 will be hosted at Sri Chandrasekharendra Saraswathi Viswa Mahavidyalaya in Enathur, Tamil Nadu.</p>
         </div>
         <div className="venue-panel">
-          <div className="venue-graphic venue-photo">
-            <img src="https://images.shiksha.com/mediadata/images/1705321561php91buHD.jpeg" alt="Adi Shankaracharya statue with landscaped campus surroundings and academic buildings at SCSVMV Enathur" loading="lazy" />
-            <div className="venue-photo-shade" />
-            <span>SCSVMV CAMPUS / ADI SHANKARA STATUE</span>
+          <div className="venue-graphic">
+            <div className="venue-grid" />
+            <div className="pin">⌖</div>
+            <span>SCSVMV / ENATHUR, TAMIL NADU</span>
           </div>
           <div className="venue-copy">
             <span className="card-label">CONFIRMED CAMPUS LOCATION</span>
