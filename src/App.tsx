@@ -111,11 +111,12 @@ function App() {
           <div className="page-event-stamp"><span>THE NEXT ERA</span><strong>05<span> MAR</span></strong><small>2027 · IST</small></div>
         </div>
         <div className="page-intro-rule"><span>EVENT INTELLIGENCE / 001</span><span>ALL TIMES IN IST (UTC+05:30)</span></div>
+        <p className="event-tagline event-tagline-top">24HRS <span>·</span> ₹24K</p>
       </section>
 
       <section className="section overview-section" id="overview">
         <div className="section-heading">
-          <div><p className="event-tagline event-tagline-top">24HRS <span>·</span> ₹24K</p><span className="section-index">01 / EVENT DATA</span><h2>THE EVENT<br /><em>AT A GLANCE.</em></h2></div>
+          <div><span className="section-index">01 / EVENT DATA</span><h2>THE EVENT<br /><em>AT A GLANCE.</em></h2></div>
           <p className="section-intro">Everything you need to know before stepping into the HACKUTSAV experience.</p>
         </div>
         <div className="info-grid">
