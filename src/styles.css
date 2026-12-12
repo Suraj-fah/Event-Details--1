@@ -713,3 +713,21 @@ main > .topbar {
   #prizes .prize-card-second,
   #prizes .prize-card-third { min-height: 225px; }
 }
+
+
+/* Organiser statement sits directly above the Event Details title. */
+.page-intro .organiser-intro {
+  max-width: 760px;
+  margin: 0 0 18px;
+  color: var(--cream);
+  font-size: 11px;
+  line-height: 1.75;
+  letter-spacing: .25px;
+}
+@media (max-width: 650px) {
+  .page-intro .organiser-intro {
+    max-width: 100%;
+    margin-bottom: 14px;
+    font-size: 10px;
+  }
+}
