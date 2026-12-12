@@ -115,7 +115,7 @@ function App() {
 
       <section className="section overview-section" id="overview">
         <div className="section-heading">
-          <div><span className="section-index">01 / EVENT DATA</span><p className="event-tagline">24HRS <span>·</span> ₹24K</p><h2>THE EVENT<br /><em>AT A GLANCE.</em></h2></div>
+          <div><span className="section-index">01 / EVENT DATA</span><h2>THE EVENT<br /><em>AT A GLANCE.</em></h2></div>
           <p className="section-intro">Everything you need to know before stepping into the HACKUTSAV experience.</p>
         </div>
         <div className="info-grid">
@@ -138,6 +138,7 @@ function App() {
             <span className="card-foot">EVENT ORGANISATION / SCSVMV</span>
           </article>
         </div>
+        <p className="event-tagline event-tagline-footer">24HRS <span>·</span> ₹24K</p>
       </section>
 
       <section className="section overview-section" id="prizes">
