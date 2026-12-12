@@ -27,9 +27,10 @@ main { position: relative; overflow: visible; }
 .brand-name { font: 700 12px Orbitron, sans-serif; letter-spacing: 1.5px; }
 .brand-name span { color: var(--crimson); }
 .desktop-nav { display: flex; gap: 32px; }
-.nav-link { color: #9c989b; background: none; border: 0; font-size: 12px; transition: color .2s; padding: 10px 0; }
+.nav-link { position: relative; color: #9c989b; background: none; border: 0; font-size: 12px; transition: color .12s ease; padding: 10px 0; }
 .nav-link:hover, .nav-link.active { color: #fff; }
-.nav-link.active::after { content: ''; display: block; height: 2px; background: var(--crimson); margin-top: 8px; }
+.nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px; background: var(--crimson); transform: scaleX(0); transform-origin: left center; transition: transform .12s ease; }
+.nav-link.active::after { transform: scaleX(1); }
 .top-cta { font-size: 11px; font-weight: 700; border: 1px solid var(--line); padding: 12px 16px; }
 .top-cta span { color: var(--crimson); margin-left: 8px; }
 .calendar-register-action { display: flex; justify-content: center; margin-top: 30px; }
