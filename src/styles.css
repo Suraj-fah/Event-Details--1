@@ -794,3 +794,44 @@ main > .topbar {
   color: #f0e9df !important;
   text-shadow: 0 1px 6px #050506, 0 0 10px rgba(243,239,232,.2) !important;
 }
+
+
+/* Stronger countdown legibility while retaining the text inside the background ring. */
+.countdown-heading {
+  color: #ffffff !important;
+  text-shadow: 0 1px 4px #000, 0 0 10px rgba(255,255,255,.55), 0 0 22px rgba(255,250,244,.48), 0 0 26px rgba(225,29,56,.55) !important;
+}
+.countdown-units strong {
+  color: #ffffff !important;
+  -webkit-text-stroke: .35px rgba(255,255,255,.7);
+  text-shadow: 0 1px 5px #000, 0 0 8px rgba(255,255,255,.9), 0 0 22px rgba(255,250,244,.8), 0 0 34px rgba(225,29,56,.95) !important;
+  filter: brightness(1.28);
+}
+.countdown-units span {
+  color: #ffffff !important;
+  text-shadow: 0 1px 5px #000, 0 0 10px rgba(255,255,255,.58), 0 0 14px rgba(225,29,56,.38) !important;
+}
+.countdown-units i {
+  color: #ff8293 !important;
+  text-shadow: 0 1px 4px #000, 0 0 12px rgba(255,130,147,.9), 0 0 20px rgba(225,29,56,.8) !important;
+}
+.countdown-footer {
+  color: #ffffff !important;
+  text-shadow: 0 1px 5px #000, 0 0 10px rgba(255,255,255,.6), 0 0 16px rgba(225,29,56,.42) !important;
+}
+.event-tagline-footer {
+  justify-content: flex-end;
+  margin: 26px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(216,210,197,.14);
+  font-size: clamp(13px, 1.2vw, 16px);
+  letter-spacing: 2.5px;
+  text-shadow: 0 0 16px rgba(225,29,56,.32);
+}
+@media (max-width: 650px) {
+  .event-tagline-footer {
+    justify-content: flex-start;
+    margin-top: 20px;
+    padding-top: 14px;
+  }
+}
