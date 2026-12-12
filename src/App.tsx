@@ -316,25 +316,31 @@ function App() {
             <span className="card-label">CONTACT US / EVENT TEAM</span>
             <h3>REACH OUR TEAM.</h3>
             <p>Have questions about HACKUTSAV '27? Contact the organising team using the details below.</p>
-            <div className="contact-person">
-              <span className="contact-role">ARENA CAPTAIN</span>
-              <h4>Ramesh Chandra</h4>
-              <a href="tel:+919398660297">+91 93986 60297</a>
+            <div className="contact-group">
+              <div className="contact-group-label">ARENA CAPTAIN</div>
+              <div className="contact-group-people">
+                <div className="contact-person">
+                  <span className="contact-name">Ramesh Chandra</span>
+                  <a href="tel:+919398660297">+91 93986 60297</a>
+                </div>
+              </div>
             </div>
-            <div className="contact-person">
-              <span className="contact-role">CREW MASTER</span>
-              <h4>Karthikeya</h4>
-              <a href="tel:+918919258592">+91 89192 58592</a>
-            </div>
-            <div className="contact-person">
-              <span className="contact-role">CREW MASTER</span>
-              <h4>Shashank</h4>
-              <a href="tel:+919347345275">+91 93473 45275</a>
-            </div>
-            <div className="contact-person">
-              <span className="contact-role">CREW MASTER</span>
-              <h4>Abhiraj</h4>
-              <a href="tel:+917799163097">+91 77991 63097</a>
+            <div className="contact-group">
+              <div className="contact-group-label">CREW MASTERS</div>
+              <div className="contact-group-people">
+                <div className="contact-person">
+                  <span className="contact-name">Karthikeya</span>
+                  <a href="tel:+918919258592">+91 89192 58592</a>
+                </div>
+                <div className="contact-person">
+                  <span className="contact-name">Shashank</span>
+                  <a href="tel:+919347345275">+91 93473 45275</a>
+                </div>
+                <div className="contact-person">
+                  <span className="contact-name">Abhiraj</span>
+                  <a href="tel:+917799163097">+91 77991 63097</a>
+                </div>
+              </div>
             </div>
           </article>
         </div>
