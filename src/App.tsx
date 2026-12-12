@@ -259,12 +259,7 @@ function App() {
           <div><span className="section-index">04 / VENUE</span><h2>FIND YOUR<br /><em>WAY IN.</em></h2></div>
           <p className="section-intro">HACKUTSAV '27 will be hosted at Sri Chandrasekharendra Saraswathi Viswa Mahavidyalaya in Enathur, Tamil Nadu.</p>
         </div>
-        <div className="venue-panel">
-          <div className="venue-graphic">
-            <div className="venue-grid" />
-            <div className="pin">⌖</div>
-            <span>SCSVMV / ENATHUR, TAMIL NADU</span>
-          </div>
+        <div className="venue-panel venue-photo-panel">
           <div className="venue-copy">
             <span className="card-label">CONFIRMED CAMPUS LOCATION</span>
             <h3>SRI CHANDRASEKHARENDRA<br /><em>SARASWATHI VISWA MAHAVIDYALAYA.</em></h3>
@@ -272,6 +267,11 @@ function App() {
             <p><strong>Coordinates:</strong> 12°51'37.2&quot;N, 79°43'48.9&quot;E.</p>
             <p>The campus location is provided. The exact building, room number, and on-campus directions will be added when confirmed by the organizers.</p>
             <a className="pending-pill" href="https://www.google.com/maps?q=12.860333,79.73025" target="_blank" rel="noreferrer">OPEN CAMPUS MAP ↗</a>
+          </div>
+          <div className="venue-graphic venue-photo">
+            <img src="https://images.shiksha.com/mediadata/images/1705321561php91buHD.jpeg" alt="Adi Shankaracharya statue with landscaped campus surroundings and academic buildings at SCSVMV Enathur" loading="lazy" />
+            <div className="venue-photo-shade" />
+            <span>SCSVMV CAMPUS / ADI SHANKARA STATUE</span>
           </div>
         </div>
       </section>
