@@ -203,10 +203,10 @@ function App() {
           <p className="section-intro">HACKUTSAV '27 will be hosted at Sri Chandrasekharendra Saraswathi Viswa Mahavidyalaya in Enathur, Tamil Nadu.</p>
         </div>
         <div className="venue-panel">
-          <div className="venue-graphic">
-            <div className="venue-grid" />
-            <div className="pin">⌖</div>
-            <span>CAMPUS COORDINATES / 12.860333°N, 79.730250°E</span>
+          <div className="venue-graphic venue-photo">
+            <img src="https://kanchiuniv.ac.in/events/Convocationphotos/16/3.JPG" alt="Entrance to Sri Chandrasekharendra Saraswathi Viswa Mahavidyalaya campus" loading="lazy" />
+            <div className="venue-photo-shade" />
+            <span>CAMPUS ENTRANCE / SCSVMV, ENATHUR</span>
           </div>
           <div className="venue-copy">
             <span className="card-label">CONFIRMED CAMPUS LOCATION</span>
