@@ -206,27 +206,54 @@ function App() {
           <div className="venue-graphic">
             <div className="venue-grid" />
             <div className="pin">⌖</div>
-            <span>CAMPUS COORDINATES / 12.86083°N, 79.73361°E</span>
+            <span>CAMPUS COORDINATES / 12.860333°N, 79.730250°E</span>
           </div>
           <div className="venue-copy">
             <span className="card-label">CONFIRMED CAMPUS LOCATION</span>
             <h3>SRI CHANDRASEKHARENDRA<br /><em>SARASWATHI VISWA MAHAVIDYALAYA.</em></h3>
             <p><strong>Address:</strong> Sri Jayendra Saraswathi Street, Enathur, Tamil Nadu 631561, India.</p>
-            <p><strong>Coordinates:</strong> 12.86083° N, 79.73361° E (approximate campus location).</p>
+            <p><strong>Coordinates:</strong> 12°51'37.2&quot;N, 79°43'48.9&quot;E.</p>
             <p>The campus location is provided. The exact building, room number, and on-campus directions will be added when confirmed by the organizers.</p>
-            <a className="pending-pill" href="https://www.google.com/maps?q=12.86083,79.73361" target="_blank" rel="noreferrer">OPEN CAMPUS MAP ↗</a>
+            <a className="pending-pill" href="https://www.google.com/maps?q=12.860333,79.73025" target="_blank" rel="noreferrer">OPEN CAMPUS MAP ↗</a>
           </div>
         </div>
       </section>
 
       <section className="section guidelines-section" id="guidelines">
         <div className="section-heading compact-heading">
-          <div><span className="section-index">05 / DISCLAIMER</span><h2>KNOW BEFORE<br /><em>YOU BUILD.</em></h2></div>
+          <div><span className="section-index">05 / PARTICIPANT INFORMATION</span><h2>KNOW BEFORE<br /><em>YOU BUILD.</em></h2></div>
           <p className="section-intro">Important participation rules and registration conditions will be published here.</p>
         </div>
         <div className="guideline-row"><span>01</span><div><h3>PARTICIPATION RULES</h3><p>Official eligibility, team-size limits, and participation requirements are awaiting organizer confirmation.</p></div><b>↗</b></div>
         <div className="guideline-row"><span>02</span><div><h3>REGISTRATION CONDITIONS</h3><p>Registration confirmation, required details, and any applicable conditions will be announced officially.</p></div><b>↗</b></div>
         <div className="guideline-row"><span>03</span><div><h3>EVENT INSTRUCTIONS</h3><p>Rules for submissions, conduct, intellectual property, and participant responsibilities will be shared before the event.</p></div><b>↗</b></div>
+      </section>
+
+      <section className="section about-section" id="about">
+        <div className="section-heading">
+          <div><span className="section-index">06 / ABOUT HACKUTSAV</span><h2>IDEAS INTO<br /><em>IMPACT.</em></h2></div>
+          <p className="section-intro">About the event, its host institution, and how to reach the campus.</p>
+        </div>
+        <div className="about-grid">
+          <article className="about-copy">
+            <span className="card-label">THE EVENT</span>
+            <h3>HACKUTSAV '27</h3>
+            <p>HACKUTSAV '27 is a hackathon conducted by Sri Chandrasekharendra Saraswathi Viswa Mahavidyalaya (SCSVMV). It brings participants together to share ideas, collaborate, and develop technology-based solutions.</p>
+            <p>Event updates, confirmed schedules, participation instructions, and announcements will be shared through the official event channels.</p>
+          </article>
+          <article className="about-copy contact-copy">
+            <span className="card-label">CONTACT US / HOST INSTITUTION</span>
+            <h3>SCSVMV</h3>
+            <p><strong>Address:</strong> Sri Jayendra Saraswathi Street, Enathur, Tamil Nadu 631561, India.</p>
+            <p><strong>Location:</strong> 12°51'37.2&quot;N, 79°43'48.9&quot;E.</p>
+            <a className="pending-pill" href="https://www.google.com/maps?q=12.860333,79.73025" target="_blank" rel="noreferrer">VIEW LOCATION ON MAP ↗</a>
+            <p className="contact-note">Official HACKUTSAV email and phone details will be added after confirmation by the organisers.</p>
+          </article>
+        </div>
+        <div className="disclaimer-panel" id="disclaimer">
+          <span className="card-label">DISCLAIMER</span>
+          <p>Event dates, schedules, venue arrangements, themes, rules, and other details may be updated by the organisers. Participants should refer to official HACKUTSAV announcements for the latest information. The organisers reserve the right to make changes when necessary.</p>
+        </div>
       </section>
 
       <footer className="footer">
