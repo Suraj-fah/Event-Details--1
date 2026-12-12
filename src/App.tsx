@@ -175,9 +175,9 @@ function App() {
           <p className="section-intro">Key dates currently listed for HACKUTSAV '27. Please check official announcements for any updates.</p>
         </div>
         <div className="date-track">
-          <article className="date-item"><span className="date-dot" /><span className="date-status">REGISTRATION OPENS</span><strong>01 <small>JAN</small></strong><span className="date-year">2027</span></article>
-          <article className="date-item"><span className="date-dot" /><span className="date-status">REGISTRATION CLOSES</span><strong>14 <small>FEB</small></strong><span className="date-year">2027</span></article>
-          <article className="date-item highlight-date"><span className="date-dot" /><span className="date-status">HACKATHON DAY</span><strong>19 <small>FEB</small></strong><span className="date-year">2027</span></article>
+          <article className="date-item"><span className="date-dot" /><span className="date-status">REGISTRATION OPENS</span><strong>15 <small>JAN</small></strong><span className="date-year">2027</span></article>
+          <article className="date-item"><span className="date-dot" /><span className="date-status">REGISTRATION CLOSES</span><strong>25 <small>FEB</small></strong><span className="date-year">2027</span></article>
+          <article className="date-item highlight-date"><span className="date-dot" /><span className="date-status">HACKATHON DAY</span><strong>05 <small>MAR</small></strong><span className="date-year">2027</span></article>
         </div>
         <div className="duration-note"><span className="note-icon">!</span><p><strong>Event duration awaiting confirmation.</strong> The planning information currently contains both 24-hour and 45-hour references. The official duration will be displayed after organizer confirmation.</p></div>
         <div className="calendar-register-action"><a className="top-cta" href="#registration">REGISTER NOW <span>↗</span></a></div>
@@ -189,7 +189,7 @@ function App() {
           <p className="section-intro">A clear event timetable will help participants plan each stage. The official session timings have not yet been provided.</p>
         </div>
         <div className="schedule-panel">
-          <div className="schedule-top"><span>PROGRAMME / 19.02.2027</span><span className="pending-pill">OFFICIAL SCHEDULE PENDING</span></div>
+          <div className="schedule-top"><span>PROGRAMME / 05.03.2027</span><span className="pending-pill">OFFICIAL SCHEDULE PENDING</span></div>
           <div className="schedule-empty">
             <div className="schedule-icon">◷</div>
             <h3>THE TIMETABLE IS IN DEVELOPMENT.</h3>
