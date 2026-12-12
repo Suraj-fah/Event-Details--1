@@ -8,7 +8,7 @@ type CountdownParts = {
   started: boolean
 }
 
-const EVENT_START = new Date('2027-02-19T09:00:00+05:30').getTime()
+const EVENT_START = new Date('2027-03-05T09:00:00+05:30').getTime()
 
 function getCountdown(): CountdownParts {
   const remaining = Math.max(0, EVENT_START - Date.now())
@@ -458,7 +458,7 @@ export function EventCountdown() {
           <div><strong>{String(countdown.seconds).padStart(2, '0')}</strong><span>SEC</span></div>
         </div>
       )}
-      <div className="countdown-footer">19 FEB 2027 <span>·</span> 09:00 IST</div>
+      <div className="countdown-footer">05 MAR 2027 <span>·</span> 09:00 IST</div>
     </aside>
   )
 }
