@@ -591,3 +591,25 @@ main > :not(.global-background):not(.event-countdown) { position:relative; z-ind
 .calendar-register-action .top-cta:hover {
   background: #e11d38 !important;
 }
+
+
+/* About, contact and disclaimer section */
+.about-section { border-top: 1px solid var(--line); }
+.about-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.about-copy {
+  min-height:250px; padding:30px; border:1px solid rgba(216,210,197,.14);
+  background:linear-gradient(145deg,rgba(20,10,13,.82),rgba(8,7,8,.74));
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));
+}
+.about-copy h3 { margin:10px 0 16px; color:var(--silver-highlight); font:700 20px Orbitron,sans-serif; }
+.about-copy p,.disclaimer-panel p { color:#aaa2a5; font-size:12px; line-height:1.9; }
+.about-copy p strong { color:var(--cream); }
+.contact-copy .pending-pill { display:inline-block; margin:0 0 14px; }
+.about-copy .contact-note { color:#81797e; font-size:10px; }
+.disclaimer-panel { margin-top:14px; padding:25px 30px; border:1px solid rgba(181,18,42,.35); background:rgba(48,0,9,.2); }
+.disclaimer-panel p { margin:10px 0 0; max-width:950px; }
+@media(max-width:650px) {
+  .about-grid { grid-template-columns:1fr; }
+  .about-copy { min-height:0; padding:25px; }
+  .disclaimer-panel { padding:22px; }
+}
