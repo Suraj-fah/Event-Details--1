@@ -14,6 +14,7 @@ const navigation: { id: SectionId; label: string }[] = [
 
 function App() {
   const [activeSection, setActiveSection] = useState<SectionId>('overview')
+  const [guidelinesComplete, setGuidelinesComplete] = useState(false)
   const navRef = useRef<HTMLElement | null>(null)
   const indicatorRef = useRef<HTMLSpanElement | null>(null)
 
@@ -44,6 +45,12 @@ function App() {
           currentSection = item.id
         }
       }
+
+      const guidelinesSection = document.getElementById('guidelines')
+      const hasCompletedGuidelines = guidelinesSection
+        ? guidelinesSection.getBoundingClientRect().bottom <= window.innerHeight + 8
+        : false
+      setGuidelinesComplete(hasCompletedGuidelines)
 
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8) {
         currentSection = 'guidelines'
@@ -91,7 +98,7 @@ function App() {
           ))}
           <span className="nav-indicator" ref={indicatorRef} aria-hidden="true" />
         </nav>
-        <a className={activeSection === 'guidelines' ? 'top-cta login-glow' : 'top-cta'} href="#login">Login / Sign Up <span>↗</span></a>
+        <a className={guidelinesComplete ? 'top-cta login-glow' : 'top-cta'} href="#login">Login / Sign Up <span>↗</span></a>
       </header>
 
       <section className="page-intro" id="top">
