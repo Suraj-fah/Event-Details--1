@@ -261,7 +261,7 @@ function App() {
         </div>
         <div className="venue-panel">
           <div className="venue-graphic venue-photo">
-            <img src="https://image-static.collegedunia.com/public/college_data/images/campusimage/14900968138.jpg" alt="Adi Shankaracharya statue, reflecting pool, and campus buildings at SCSVMV Enathur" loading="lazy" />
+            <img src="https://images.shiksha.com/mediadata/images/1705321561php91buHD.jpeg" alt="Adi Shankaracharya statue with landscaped campus surroundings and academic buildings at SCSVMV Enathur" loading="lazy" />
             <div className="venue-photo-shade" />
             <span>SCSVMV CAMPUS / ADI SHANKARA STATUE</span>
           </div>
