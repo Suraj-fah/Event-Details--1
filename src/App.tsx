@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { GlobalBackground } from './GlobalEffects'
 
 type SectionId = 'overview' | 'prizes' | 'timeline' | 'themes' | 'venue' | 'guidelines'
@@ -14,6 +14,31 @@ const navigation: { id: SectionId; label: string }[] = [
 
 function App() {
   const [activeSection, setActiveSection] = useState<SectionId>('overview')
+
+  useEffect(() => {
+    const sections = navigation
+      .map((item) => document.getElementById(item.id))
+      .filter((section): section is HTMLElement => section !== null)
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleSections = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
+
+        if (visibleSections.length > 0) {
+          setActiveSection(visibleSections[0].target.id as SectionId)
+        }
+      },
+      {
+        rootMargin: '-18% 0px -62% 0px',
+        threshold: [0, 0.1, 0.25, 0.5],
+      },
+    )
+
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
 
   const goToSection = (id: SectionId) => {
     setActiveSection(id)
