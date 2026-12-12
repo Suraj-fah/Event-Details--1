@@ -840,7 +840,7 @@ main > .topbar {
 /* Final placement: tagline sits immediately above the 01 / EVENT DATA label. */
 .event-tagline-top {
   justify-content: flex-start;
-  margin: 0 0 12px;
+  margin: 12px 0 0;
   padding: 0;
   border: 0;
   font-size: clamp(13px, 1.2vw, 16px);
@@ -848,7 +848,7 @@ main > .topbar {
   text-shadow: 0 0 16px rgba(225,29,56,.42), 0 0 22px rgba(243,239,232,.16);
 }
 @media (max-width: 650px) {
-  .event-tagline-top { margin: 0 0 9px; font-size: 11px; }
+  .event-tagline-top { margin: 10px 0 0; font-size: 11px; }
 }
 
 /* Maximum-clear countdown readout, still transparent and embedded in the ring. */
@@ -882,4 +882,59 @@ main > .topbar {
   opacity: 1 !important;
   filter: brightness(1.5) !important;
   text-shadow: 0 1px 3px #000, 0 0 10px #fff, 0 0 18px rgba(255,250,244,.8) !important;
+}
+
+
+/* Final contrast pass: make the countdown readout stand apart from the rotor artwork. */
+.event-countdown .countdown-heading,
+.event-countdown .countdown-footer {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  font-weight: 800 !important;
+  -webkit-text-stroke: .25px #ffffff;
+  text-shadow:
+    0 1px 2px #000000,
+    0 0 2px #000000,
+    0 0 10px #ffffff,
+    0 0 22px rgba(255,255,255,1),
+    0 0 34px rgba(255,250,244,.95) !important;
+  filter: brightness(1.9) contrast(1.25) !important;
+}
+.event-countdown .countdown-units strong {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  font-weight: 900 !important;
+  -webkit-text-stroke: 1px #ffffff;
+  paint-order: stroke fill;
+  text-shadow:
+    0 1px 2px #000000,
+    0 0 3px #000000,
+    0 0 10px #ffffff,
+    0 0 24px #ffffff,
+    0 0 42px rgba(255,250,244,1),
+    0 0 54px rgba(225,29,56,1) !important;
+  filter: brightness(2) contrast(1.35) !important;
+}
+.event-countdown .countdown-units span {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  font-weight: 800 !important;
+  -webkit-text-stroke: .35px #ffffff;
+  text-shadow:
+    0 1px 2px #000000,
+    0 0 3px #000000,
+    0 0 9px #ffffff,
+    0 0 18px rgba(255,255,255,.95) !important;
+  filter: brightness(1.9) contrast(1.3) !important;
+}
+.event-countdown .countdown-units i {
+  color: #ffb2be !important;
+  opacity: 1 !important;
+  font-weight: 900 !important;
+  text-shadow:
+    0 1px 2px #000000,
+    0 0 8px #ffffff,
+    0 0 18px #ff8293,
+    0 0 30px #e11d38 !important;
+  filter: brightness(1.9) contrast(1.25) !important;
 }
