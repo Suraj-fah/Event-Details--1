@@ -835,3 +835,51 @@ main > .topbar {
     padding-top: 14px;
   }
 }
+
+
+/* Final placement: tagline sits immediately above the 01 / EVENT DATA label. */
+.event-tagline-top {
+  justify-content: flex-start;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+  font-size: clamp(13px, 1.2vw, 16px);
+  letter-spacing: 2.5px;
+  text-shadow: 0 0 16px rgba(225,29,56,.42), 0 0 22px rgba(243,239,232,.16);
+}
+@media (max-width: 650px) {
+  .event-tagline-top { margin: 0 0 9px; font-size: 11px; }
+}
+
+/* Maximum-clear countdown readout, still transparent and embedded in the ring. */
+.countdown-heading {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  filter: brightness(1.55) !important;
+  text-shadow: 0 1px 3px #000, 0 0 12px #fff, 0 0 24px rgba(255,250,244,.95), 0 0 34px rgba(225,29,56,.9) !important;
+}
+.countdown-units strong {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  filter: brightness(1.7) drop-shadow(0 0 8px rgba(255,255,255,.95)) !important;
+  -webkit-text-stroke: .55px #ffffff;
+  text-shadow: 0 1px 3px #000, 0 0 10px #fff, 0 0 24px rgba(255,250,244,1), 0 0 40px rgba(225,29,56,1) !important;
+}
+.countdown-units span {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  filter: brightness(1.55) !important;
+  text-shadow: 0 1px 3px #000, 0 0 10px #fff, 0 0 18px rgba(255,250,244,.85) !important;
+}
+.countdown-units i {
+  color: #ff9aaa !important;
+  opacity: 1 !important;
+  filter: brightness(1.5) !important;
+  text-shadow: 0 1px 3px #000, 0 0 12px #ff8293, 0 0 24px rgba(225,29,56,1) !important;
+}
+.countdown-footer {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  filter: brightness(1.5) !important;
+  text-shadow: 0 1px 3px #000, 0 0 10px #fff, 0 0 18px rgba(255,250,244,.8) !important;
+}
