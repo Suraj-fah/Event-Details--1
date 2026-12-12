@@ -102,7 +102,6 @@ function App() {
       </header>
 
       <section className="page-intro" id="top">
-        <div className="page-breadcrumb"><span>PORTAL</span><b>/</b><span>EVENTS</span><b>/</b><strong>EVENT DETAILS</strong></div>
         <div className="page-intro-main">
           <div>
             <span className="section-index">HACKUTSAV '27 / EVENT INFORMATION</span>
@@ -135,8 +134,8 @@ function App() {
           <article className="info-card">
             <span className="card-number">03</span><span className="card-symbol">◎</span>
             <p className="card-label">ORGANIZER</p><h3>HACKUTSAV TEAM</h3>
-            <p>Organizer contact details and support channels will be published here once confirmed.</p>
-            <span className="card-foot">CONTACT DETAILS PENDING</span>
+            <p>HACKUTSAV '27 is organised at Sri Chandrasekharendra Saraswathi Viswa Mahavidyalaya (Deemed to be University), in association with Sri Jayendra Saraswathi Computers.</p>
+            <span className="card-foot">EVENT ORGANISATION / SCSVMV</span>
           </article>
         </div>
       </section>
@@ -147,19 +146,19 @@ function App() {
           <p className="section-intro">Compete at HACKUTSAV '27 for a share of the total prize pool of ₹50,000.</p>
         </div>
         <div className="info-grid">
-          <article className="info-card feature-card">
+          <article className="info-card feature-card prize-card prize-card-first">
             <span className="card-number">01</span><span className="card-symbol">✳</span>
             <p className="card-label">FIRST PRIZE</p><h3>₹24,000</h3>
             <p>Top prize awarded to the first-place team.</p>
             <span className="card-foot">1ST PLACE</span>
           </article>
-          <article className="info-card">
+          <article className="info-card prize-card prize-card-second">
             <span className="card-number">02</span><span className="card-symbol">✦</span>
             <p className="card-label">SECOND PRIZE</p><h3>₹16,000</h3>
             <p>Prize awarded to the second-place team.</p>
             <span className="card-foot">2ND PLACE</span>
           </article>
-          <article className="info-card">
+          <article className="info-card prize-card prize-card-third">
             <span className="card-number">03</span><span className="card-symbol">✧</span>
             <p className="card-label">THIRD PRIZE</p><h3>₹10,000</h3>
             <p>Prize awarded to the third-place team.</p>
