@@ -16,30 +16,25 @@ function App() {
   const [activeSection, setActiveSection] = useState<SectionId>('overview')
 
   useEffect(() => {
-    let frame = 0
-
     const updateActiveSection = () => {
-      window.cancelAnimationFrame(frame)
-      frame = window.requestAnimationFrame(() => {
-        const header = document.querySelector<HTMLElement>('.topbar')
-        const activationLine = (header?.getBoundingClientRect().bottom ?? 0) + 32
-        let currentSection: SectionId = 'overview'
+      const header = document.querySelector<HTMLElement>('.topbar')
+      const activationPoint = window.scrollY + (header?.offsetHeight ?? 0) + 12
+      let currentSection: SectionId = 'overview'
 
-        for (const item of navigation) {
-          const section = document.getElementById(item.id)
-          if (section && section.getBoundingClientRect().top <= activationLine) {
-            currentSection = item.id
-          }
+      for (const item of navigation) {
+        const section = document.getElementById(item.id)
+        if (section && section.getBoundingClientRect().top + window.scrollY <= activationPoint) {
+          currentSection = item.id
         }
+      }
 
-        const atPageBottom =
-          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8
-        if (atPageBottom) currentSection = 'guidelines'
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8) {
+        currentSection = 'guidelines'
+      }
 
-        setActiveSection((previous) =>
-          previous === currentSection ? previous : currentSection,
-        )
-      })
+      setActiveSection((previous) =>
+        previous === currentSection ? previous : currentSection,
+      )
     }
 
     updateActiveSection()
@@ -47,7 +42,6 @@ function App() {
     window.addEventListener('resize', updateActiveSection)
 
     return () => {
-      window.cancelAnimationFrame(frame)
       window.removeEventListener('scroll', updateActiveSection)
       window.removeEventListener('resize', updateActiveSection)
     }
