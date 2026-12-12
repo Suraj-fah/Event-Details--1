@@ -668,3 +668,48 @@ main > .topbar {
   .venue-photo-panel { grid-template-columns: 1fr; }
   .venue-photo-panel .venue-graphic.venue-photo { min-height: 250px; }
 }
+
+
+/* Interactive 3D hover treatment for event data and theme cards. */
+#overview .info-grid .info-card,
+.themes-grid .info-card {
+  transform: perspective(900px) translateY(0) rotateX(0) rotateY(0);
+  transform-style: preserve-3d;
+  transition: transform .38s cubic-bezier(.2,.75,.25,1), box-shadow .38s ease, border-color .38s ease, background .38s ease;
+  will-change: transform;
+}
+#overview .info-grid .info-card:hover,
+.themes-grid .info-card:hover {
+  transform: perspective(900px) translateY(-9px) rotateX(3deg) rotateY(-3deg);
+  border-color: rgba(225,29,56,.68);
+  box-shadow: 0 22px 42px rgba(0,0,0,.42), 0 0 24px rgba(181,18,42,.13), inset 0 1px 0 rgba(243,239,232,.12);
+}
+#overview .info-grid .info-card:focus-within,
+.themes-grid .info-card:focus-within {
+  transform: perspective(900px) translateY(-6px) rotateX(2deg);
+  border-color: rgba(225,29,56,.6);
+}
+#overview .info-grid .info-card > *,
+.themes-grid .info-card > * { transform: translateZ(12px); }
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  #overview .info-grid .info-card:hover,
+  .themes-grid .info-card:hover,
+  #overview .info-grid .info-card:focus-within,
+  .themes-grid .info-card:focus-within {
+    transform: none;
+  }
+}
+
+/* Prize podium: card height follows award rank, in descending order. */
+#prizes .info-grid { align-items: end; }
+#prizes .prize-card { display: flex; flex-direction: column; }
+#prizes .prize-card-first { min-height: 310px; }
+#prizes .prize-card-second { min-height: 275px; }
+#prizes .prize-card-third { min-height: 240px; }
+#prizes .prize-card h3 { margin-top: 10px; }
+@media (max-width: 650px) {
+  #prizes .info-grid { align-items: stretch; }
+  #prizes .prize-card-first,
+  #prizes .prize-card-second,
+  #prizes .prize-card-third { min-height: 225px; }
+}
