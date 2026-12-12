@@ -755,3 +755,42 @@ main > .topbar {
     transition: none;
   }
 }
+
+
+/* 24HRS / ₹24K feature tagline between the Event Data label and heading. */
+.event-tagline {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 13px 0 10px;
+  color: var(--silver-highlight);
+  font: 800 clamp(11px, 1vw, 14px)/1.4 'Orbitron', sans-serif;
+  letter-spacing: 2px;
+  text-shadow: 0 0 14px rgba(225,29,56,.24);
+}
+.event-tagline span { color: var(--bright-crimson); }
+@media (max-width: 650px) {
+  .event-tagline { margin: 10px 0 8px; font-size: 10px; }
+}
+
+/* Slightly brighter countdown readout while keeping it integrated with the background. */
+.countdown-heading {
+  color: #fffaf4 !important;
+  text-shadow: 0 1px 8px #050506, 0 0 15px rgba(243,239,232,.24), 0 0 16px rgba(225,29,56,.3) !important;
+}
+.countdown-units strong {
+  color: #ffffff !important;
+  text-shadow: 0 1px 5px #050506, 0 0 18px rgba(255,250,244,.42), 0 0 20px rgba(225,29,56,.82) !important;
+}
+.countdown-units span {
+  color: #f0e9df !important;
+  text-shadow: 0 1px 6px #050506, 0 0 9px rgba(243,239,232,.22) !important;
+}
+.countdown-units i {
+  color: #ff5269 !important;
+  text-shadow: 0 1px 5px #050506, 0 0 12px rgba(255,41,71,.62) !important;
+}
+.countdown-footer {
+  color: #f0e9df !important;
+  text-shadow: 0 1px 6px #050506, 0 0 10px rgba(243,239,232,.2) !important;
+}
