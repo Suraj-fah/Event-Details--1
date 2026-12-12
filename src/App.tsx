@@ -261,9 +261,9 @@ function App() {
         </div>
         <div className="venue-panel">
           <div className="venue-graphic venue-photo">
-            <img src="https://kanchiuniv.ac.in/events/Convocationphotos/16/3.JPG" alt="Entrance to Sri Chandrasekharendra Saraswathi Viswa Mahavidyalaya campus" loading="lazy" />
+            <img src="https://d2lk14jtvqry1q.cloudfront.net/media/slider3_5245428ad3.JPG" alt="Interior bookshelves of the SCSVMV University library" loading="lazy" />
             <div className="venue-photo-shade" />
-            <span>CAMPUS ENTRANCE / SCSVMV, ENATHUR</span>
+            <span>SCSVMV LIBRARY / ENATHUR</span>
           </div>
           <div className="venue-copy">
             <span className="card-label">CONFIRMED CAMPUS LOCATION</span>
