@@ -279,7 +279,7 @@ function App() {
       <section className="section guidelines-section" id="guidelines">
         <div className="section-heading compact-heading">
           <div><span className="section-index">05 / PARTICIPANT INFORMATION</span><h2>KNOW BEFORE<br /><em>YOU BUILD.</em></h2></div>
-          <p className="section-intro">Please read all 16 event rules and participant responsibilities carefully before attending HACKUTSAV '27.</p>
+          <p className="section-intro">Please read all 15 event rules and participant responsibilities carefully before attending HACKUTSAV '27.</p>
         </div>
         <div className="guideline-list">
           <div className="guideline-row"><span>01</span><div><h3>ACCOMMODATION</h3><p>No accommodation or stay arrangements will be provided inside the campus.</p></div></div>
@@ -296,8 +296,7 @@ function App() {
           <div className="guideline-row"><span>12</span><div><h3>CODE OF CONDUCT</h3><p>Maintain discipline and treat fellow participants, volunteers, judges, and organizers respectfully.</p></div></div>
           <div className="guideline-row"><span>13</span><div><h3>REGISTRATION CANCELLATION</h3><p>Organizers reserve the right to cancel a participant's registration in case of serious violations of event rules.</p></div></div>
           <div className="guideline-row"><span>14</span><div><h3>EMERGENCY SITUATIONS</h3><p>During emergencies, follow the instructions of the organizers and college authorities.</p></div></div>
-          <div className="guideline-row"><span>15</span><div><h3>PROJECT SUBMISSION DEADLINE</h3><p>All projects must be submitted within the deadline announced by the organizers.</p></div></div>
-          <div className="guideline-row"><span>16</span><div><h3>CERTIFICATES</h3><p>Participation certificates will be distributed to all participants at the end of the event session.</p></div></div>
+          <div className="guideline-row"><span>15</span><div><h3>CERTIFICATES</h3><p>Participation certificates will be distributed to all participants at the end of the event session.</p></div></div>
         </div>
       </section>
 
