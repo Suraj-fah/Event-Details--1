@@ -104,6 +104,7 @@ function App() {
       <section className="page-intro" id="top">
         <div className="page-intro-main">
           <div>
+            <p className="organiser-intro">Organised at Sri Chandrasekharendra Saraswathi Viswa Mahavidyalaya (Deemed to be University), in association with Sri Jayendra Saraswathi Computers.</p>
             <span className="section-index">HACKUTSAV '27 / EVENT INFORMATION</span>
             <h1>EVENT <em>DETAILS.</em></h1>
             <p>Explore the essential information for HACKUTSAV '27 — key dates, programme, venue and participant guidelines.</p>
@@ -119,7 +120,7 @@ function App() {
           <p className="section-intro">Everything you need to know before stepping into the HACKUTSAV experience.</p>
         </div>
         <div className="info-grid">
-          <article className="info-card feature-card">
+          <article className="info-card">
             <span className="card-number">01</span><span className="card-symbol">✳</span>
             <p className="card-label">EVENT IDENTITY</p><h3>HACKUTSAV '27</h3>
             <p>Next Era Hackathon — a collaborative event focused on ideas, technology, and building solutions.</p>
@@ -133,8 +134,8 @@ function App() {
           </article>
           <article className="info-card">
             <span className="card-number">03</span><span className="card-symbol">◎</span>
-            <p className="card-label">ORGANIZER</p><h3>HACKUTSAV TEAM</h3>
-            <p>HACKUTSAV '27 is organised at Sri Chandrasekharendra Saraswathi Viswa Mahavidyalaya (Deemed to be University), in association with Sri Jayendra Saraswathi Computers.</p>
+            <p className="card-label">EVENT TEAM</p><h3>ORGANISERS</h3>
+            <p>HACKUTSAV '27 is presented by the organising team at SCSVMV.</p>
             <span className="card-foot">EVENT ORGANISATION / SCSVMV</span>
           </article>
         </div>
@@ -204,7 +205,7 @@ function App() {
           <p className="section-intro">Explore the nine HACKUTSAV '27 themes and build a solution that creates meaningful impact.</p>
         </div>
         <div className="info-grid themes-grid">
-          <article className="info-card feature-card">
+          <article className="info-card">
             <span className="card-number">01</span><span className="card-symbol">✳</span>
             <p className="card-label">THEME 01</p><h3>AGRITECH</h3>
             <p>Use technology to improve farming, crop productivity, food quality, and the journey from farm to market.</p>
