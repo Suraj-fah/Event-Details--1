@@ -4,7 +4,6 @@ import { GlobalBackground } from './GlobalEffects'
 type SectionId = 'overview' | 'prizes' | 'timeline' | 'themes' | 'venue' | 'guidelines'
 
 const navigation: { id: SectionId; label: string }[] = [
-  { id: 'overview', label: 'Overview' },
   { id: 'prizes', label: 'Prize Pool' },
   { id: 'timeline', label: 'Schedule' },
   { id: 'themes', label: 'Themes' },
@@ -116,7 +115,7 @@ function App() {
 
       <section className="section overview-section" id="overview">
         <div className="section-heading">
-          <div><span className="section-index">01 / EVENT DATA</span><h2>THE EVENT<br /><em>AT A GLANCE.</em></h2></div>
+          <div><span className="section-index">01 / EVENT DATA</span><p className="event-tagline">24HRS <span>·</span> ₹24K</p><h2>THE EVENT<br /><em>AT A GLANCE.</em></h2></div>
           <p className="section-intro">Everything you need to know before stepping into the HACKUTSAV experience.</p>
         </div>
         <div className="info-grid">
